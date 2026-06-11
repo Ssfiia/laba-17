@@ -1,6 +1,6 @@
-#include "Header.h"
+п»ї#include "Header.h"
 
-// класс Node 
+// РєР»Р°СЃСЃ Node 
 Node::Node(int val) : value(val), op('\0'), isOperator(false), isVariable(false), left(nullptr), right(nullptr) {}
 
 Node::Node(char operation) : value(0), op(operation), isOperator(true), isVariable(false), left(nullptr), right(nullptr) {
@@ -28,7 +28,7 @@ std::string Node::toString() const {
     return std::to_string(value);
 }
 
-// класс Tree 
+// РєР»Р°СЃСЃ Tree 
 Tree::Tree() : root(nullptr) {}
 
 Tree::Tree(const Tree& other) : root(nullptr) {
@@ -76,13 +76,13 @@ Node* Tree::getRoot() {
 }
 
 void Tree::printRootAddress() {
-    std::cout << "Указатель на корень дерева: " << root << std::endl;
+    std::cout << "РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РєРѕСЂРµРЅСЊ РґРµСЂРµРІР°: " << root << std::endl;
     if (root) {
-        std::cout << "Значение в корне: " << root->toString() << std::endl;
+        std::cout << "Р—РЅР°С‡РµРЅРёРµ РІ РєРѕСЂРЅРµ: " << root->toString() << std::endl;
     }
 }
 
-//  для префиксной формы
+//  РґР»СЏ РїСЂРµС„РёРєСЃРЅРѕР№ С„РѕСЂРјС‹
 Node* Tree::parsePrefix(std::istringstream& iss) {
     std::string token;
     if (!(iss >> token)) return nullptr;
@@ -100,25 +100,25 @@ Node* Tree::parsePrefix(std::istringstream& iss) {
                 return new Node(val);
             }
             else {
-                std::cout << "Число должно быть от 0 до 9: " << val << std::endl;
+                std::cout << "Р§РёСЃР»Рѕ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РѕС‚ 0 РґРѕ 9: " << val << std::endl;
                 return nullptr;
             }
         }
         catch (...) {
-            std::cout << "Некорректный токен: " << token << std::endl;
+            std::cout << "РќРµРєРѕСЂСЂРµРєС‚РЅС‹Р№ С‚РѕРєРµРЅ: " << token << std::endl;
             return nullptr;
         }
     }
 }
 
 
-// Способ 1: Из файла
+// РЎРїРѕСЃРѕР± 1: РР· С„Р°Р№Р»Р°
 void Tree::buildFromPrefixFile(const std::string& filename) {
     using namespace std;
 
     ifstream file(filename);
     if (!file.is_open()) {
-        cout << "Ошибка: не удалось открыть файл " << filename << endl;
+        cout << "РћС€РёР±РєР°: РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» " << filename << endl;
         return;
     }
 
@@ -126,37 +126,37 @@ void Tree::buildFromPrefixFile(const std::string& filename) {
     getline(file, expr);
     file.close();
 
-    cout << "Выражение из файла: " << expr << endl;
+    cout << "Р’С‹СЂР°Р¶РµРЅРёРµ РёР· С„Р°Р№Р»Р°: " << expr << endl;
 
     istringstream iss(expr);
     root = parsePrefix(iss);
 
     if (root) {
-        cout << "Дерево успешно построено из префиксной формы" << endl;
+        cout << "Р”РµСЂРµРІРѕ СѓСЃРїРµС€РЅРѕ РїРѕСЃС‚СЂРѕРµРЅРѕ РёР· РїСЂРµС„РёРєСЃРЅРѕР№ С„РѕСЂРјС‹" << endl;
     }
     else {
-        cout << "Ошибка при построении дерева" << endl;
+        cout << "РћС€РёР±РєР° РїСЂРё РїРѕСЃС‚СЂРѕРµРЅРёРё РґРµСЂРµРІР°" << endl;
     }
 }
 
-// Способ 2: С консоли
+// РЎРїРѕСЃРѕР± 2: РЎ РєРѕРЅСЃРѕР»Рё
 void Tree::buildFromPrefixConsole() {
     using namespace std;
 
-    string expr = Check::getStringInput("Введите выражение в префиксной форме (например: + 5 * x 3): ");
+    string expr = Check::getStringInput("Р’РІРµРґРёС‚Рµ РІС‹СЂР°Р¶РµРЅРёРµ РІ РїСЂРµС„РёРєСЃРЅРѕР№ С„РѕСЂРјРµ (РЅР°РїСЂРёРјРµСЂ: + 5 * x 3): ");
 
     istringstream iss(expr);
     root = parsePrefix(iss);
 
     if (root) {
-        cout << "Дерево успешно построено из префиксной формы " << endl;
+        cout << "Р”РµСЂРµРІРѕ СѓСЃРїРµС€РЅРѕ РїРѕСЃС‚СЂРѕРµРЅРѕ РёР· РїСЂРµС„РёРєСЃРЅРѕР№ С„РѕСЂРјС‹ " << endl;
     }
     else {
-        cout << "Ошибка при построении дерева" << endl;
+        cout << "РћС€РёР±РєР° РїСЂРё РїРѕСЃС‚СЂРѕРµРЅРёРё РґРµСЂРµРІР°" << endl;
     }
 }
 
-// Способ 3: Случайное выражение
+// РЎРїРѕСЃРѕР± 3: РЎР»СѓС‡Р°Р№РЅРѕРµ РІС‹СЂР°Р¶РµРЅРёРµ
 Node* Tree::generateRandomPrefix(int maxDepth, int currentDepth) {
 
     if (currentDepth >= maxDepth) {
@@ -166,7 +166,7 @@ Node* Tree::generateRandomPrefix(int maxDepth, int currentDepth) {
     char op = ops[rand() % 6];
     Node* node = new Node(op);
 
-    // Рекурсивно создаем левое и правое поддеревья
+    // Р РµРєСѓСЂСЃРёРІРЅРѕ СЃРѕР·РґР°РµРј Р»РµРІРѕРµ Рё РїСЂР°РІРѕРµ РїРѕРґРґРµСЂРµРІСЊСЏ
     node->left = generateRandomPrefix(maxDepth, currentDepth + 1);
     node->right = generateRandomPrefix(maxDepth, currentDepth + 1);
 
@@ -178,17 +178,17 @@ void Tree::buildFromPrefixRandom() {
 
     srand((unsigned int)time(nullptr));
 
-    int depth = Check::checkTheNumberInRange("Введите глубину дерева: ", 1, 10);
+    int depth = Check::checkTheNumberInRange("Р’РІРµРґРёС‚Рµ РіР»СѓР±РёРЅСѓ РґРµСЂРµРІР°: ", 1, 10);
 
     root = generateRandomPrefix(depth, 1);
 
-    cout << "Случайное выражение (префиксная форма): " << getPrefixForm() << endl;
-    cout << "Инфиксная форма: " << getInfixForm() << endl;
-    cout << "Дерево успешно построено из случайного выражения" << endl;
+    cout << "РЎР»СѓС‡Р°Р№РЅРѕРµ РІС‹СЂР°Р¶РµРЅРёРµ (РїСЂРµС„РёРєСЃРЅР°СЏ С„РѕСЂРјР°): " << getPrefixForm() << endl;
+    cout << "РРЅС„РёРєСЃРЅР°СЏ С„РѕСЂРјР°: " << getInfixForm() << endl;
+    cout << "Р”РµСЂРµРІРѕ СѓСЃРїРµС€РЅРѕ РїРѕСЃС‚СЂРѕРµРЅРѕ РёР· СЃР»СѓС‡Р°Р№РЅРѕРіРѕ РІС‹СЂР°Р¶РµРЅРёСЏ" << endl;
 }
 
 
-//  для инфиксной формы
+//  РґР»СЏ РёРЅС„РёРєСЃРЅРѕР№ С„РѕСЂРјС‹
 bool Tree::isOperator(char c) {
     return c == '+' || c == '-' || c == '*' || c == '/' || c == '%' || c == '^';
 }
@@ -215,14 +215,14 @@ Node* Tree::parseInfix(const std::string& expr, int& pos) {
         };
 
     std::string tempExpr = expr;
-    // Удаляем пробелы
+    // РЈРґР°Р»СЏРµРј РїСЂРѕР±РµР»С‹
     tempExpr.erase(std::remove_if(tempExpr.begin(), tempExpr.end(), ::isspace), tempExpr.end());
 
     for (int i = 0; i < tempExpr.length(); i++) {
         char c = tempExpr[i];
 
         if (isdigit(c)) {
-            // Многозначное число
+            // РњРЅРѕРіРѕР·РЅР°С‡РЅРѕРµ С‡РёСЃР»Рѕ
             int num = 0;
             while (i < tempExpr.length() && isdigit(tempExpr[i])) {
                 num = num * 10 + (tempExpr[i] - '0');
@@ -261,13 +261,13 @@ Node* Tree::parseInfix(const std::string& expr, int& pos) {
     }
     return nullptr;
 }
-// Способ 1: Из файла
+// РЎРїРѕСЃРѕР± 1: РР· С„Р°Р№Р»Р°
 void Tree::buildFromInfixFile(const std::string& filename) {
     using namespace std;
 
     ifstream file(filename);
     if (!file.is_open()) {
-        cout << "Ошибка: не удалось открыть файл " << filename << endl;
+        cout << "РћС€РёР±РєР°: РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» " << filename << endl;
         return;
     }
 
@@ -275,37 +275,37 @@ void Tree::buildFromInfixFile(const std::string& filename) {
     getline(file, expr);
     file.close();
 
-    cout << "Выражение из файла: " << expr << endl;
+    cout << "Р’С‹СЂР°Р¶РµРЅРёРµ РёР· С„Р°Р№Р»Р°: " << expr << endl;
 
     int pos = 0;
     root = parseInfix(expr, pos);
 
     if (root) {
-        cout << "Дерево успешно построено из инфиксной формы" << endl;
+        cout << "Р”РµСЂРµРІРѕ СѓСЃРїРµС€РЅРѕ РїРѕСЃС‚СЂРѕРµРЅРѕ РёР· РёРЅС„РёРєСЃРЅРѕР№ С„РѕСЂРјС‹" << endl;
     }
     else {
-        cout << "Ошибка при построении дерева" << endl;
+        cout << "РћС€РёР±РєР° РїСЂРё РїРѕСЃС‚СЂРѕРµРЅРёРё РґРµСЂРµРІР°" << endl;
     }
 }
 
-// Способ 2: С консоли
+// РЎРїРѕСЃРѕР± 2: РЎ РєРѕРЅСЃРѕР»Рё
 void Tree::buildFromInfixConsole() {
     using namespace std;
 
-    string expr = Check::getStringInput("Введите выражение в инфиксной форме (например: (5+x)*(3-2)): ");
+    string expr = Check::getStringInput("Р’РІРµРґРёС‚Рµ РІС‹СЂР°Р¶РµРЅРёРµ РІ РёРЅС„РёРєСЃРЅРѕР№ С„РѕСЂРјРµ (РЅР°РїСЂРёРјРµСЂ: (5+x)*(3-2)): ");
 
     int pos = 0;
     root = parseInfix(expr, pos);
 
     if (root) {
-        cout << "Дерево успешно построено из инфиксной формы" << endl;
+        cout << "Р”РµСЂРµРІРѕ СѓСЃРїРµС€РЅРѕ РїРѕСЃС‚СЂРѕРµРЅРѕ РёР· РёРЅС„РёРєСЃРЅРѕР№ С„РѕСЂРјС‹" << endl;
     }
     else {
-        cout << "Ошибка при построении дерева" << endl;
+        cout << "РћС€РёР±РєР° РїСЂРё РїРѕСЃС‚СЂРѕРµРЅРёРё РґРµСЂРµРІР°" << endl;
     }
 }
 
-// Способ 3: Случайное выражение
+// РЎРїРѕСЃРѕР± 3: РЎР»СѓС‡Р°Р№РЅРѕРµ РІС‹СЂР°Р¶РµРЅРёРµ
 Node* Tree::generateRandomInfix(int maxDepth, int currentDepth) {
     if (currentDepth >= maxDepth) {
         if (rand() % 3 == 0) {
@@ -320,7 +320,7 @@ Node* Tree::generateRandomInfix(int maxDepth, int currentDepth) {
     char op = ops[rand() % 6];
     Node* node = new Node(op);
 
-    // Рекурсивно создаем левое и правое поддеревья
+    // Р РµРєСѓСЂСЃРёРІРЅРѕ СЃРѕР·РґР°РµРј Р»РµРІРѕРµ Рё РїСЂР°РІРѕРµ РїРѕРґРґРµСЂРµРІСЊСЏ
     node->left = generateRandomInfix(maxDepth, currentDepth + 1);
     node->right = generateRandomInfix(maxDepth, currentDepth + 1);
 
@@ -332,13 +332,13 @@ void Tree::buildFromInfixRandom() {
 
     srand((unsigned int)time(nullptr));
 
-    int depth = Check::checkTheNumberInRange("Введите глубину дерева: ", 1, 10);
+    int depth = Check::checkTheNumberInRange("Р’РІРµРґРёС‚Рµ РіР»СѓР±РёРЅСѓ РґРµСЂРµРІР°: ", 1, 10);
     root = generateRandomInfix(depth, 1);
 
-    cout << "Случайное выражение (инфиксная форма): " << getInfixForm() << endl;
+    cout << "РЎР»СѓС‡Р°Р№РЅРѕРµ РІС‹СЂР°Р¶РµРЅРёРµ (РёРЅС„РёРєСЃРЅР°СЏ С„РѕСЂРјР°): " << getInfixForm() << endl;
 }
 
-//  вычисление значения
+//  РІС‹С‡РёСЃР»РµРЅРёРµ Р·РЅР°С‡РµРЅРёСЏ
 int Tree::evaluate(int x) {
     return evaluateRecursive(root, x);
 }
@@ -351,7 +351,7 @@ int Tree::evaluateRecursive(Node* node, int x) {
     if (node->isVariable) {
         return x;
     }
-    // Рекурсивно вычисляем левое и правое поддеревья
+    // Р РµРєСѓСЂСЃРёРІРЅРѕ РІС‹С‡РёСЃР»СЏРµРј Р»РµРІРѕРµ Рё РїСЂР°РІРѕРµ РїРѕРґРґРµСЂРµРІСЊСЏ
     int leftVal = evaluateRecursive(node->left, x);
     int rightVal = evaluateRecursive(node->right, x);
     switch (node->op) {
@@ -363,13 +363,13 @@ int Tree::evaluateRecursive(Node* node, int x) {
         return leftVal * rightVal;
     case '/':
         if (rightVal == 0) {
-            std::cout << "Ошибка: деление на ноль!" << std::endl;
+            std::cout << "РћС€РёР±РєР°: РґРµР»РµРЅРёРµ РЅР° РЅРѕР»СЊ!" << std::endl;
             return 0;
         }
         return leftVal / rightVal;
     case '%':
         if (rightVal == 0) {
-            std::cout << "Ошибка: деление на ноль!" << std::endl;
+            std::cout << "РћС€РёР±РєР°: РґРµР»РµРЅРёРµ РЅР° РЅРѕР»СЊ!" << std::endl;
             return 0;
         }
         return leftVal % rightVal;
@@ -380,7 +380,7 @@ int Tree::evaluateRecursive(Node* node, int x) {
     }
 }
 
-//  ПРЕОБРАЗОВАНИЕ ДЛЯ CALCTREE7 
+//  РџР Р•РћР‘Р РђР—РћР’РђРќРР• Р”Р›РЇ CALCTREE7 
 
 void Tree::simplifyToDigits() {
     if (!root) return;
@@ -394,7 +394,7 @@ Node* Tree::simplifyToDigitsRecursive(Node* node) {
     node->right = simplifyToDigitsRecursive(node->right);
 
     if (node->isOperator && node->left && node->right) {
-        // Проверяем, что оба поддерева - числа
+        // РџСЂРѕРІРµСЂСЏРµРј, С‡С‚Рѕ РѕР±Р° РїРѕРґРґРµСЂРµРІР° - С‡РёСЃР»Р°
         bool leftIsNumber = !node->left->isOperator && !node->left->isVariable;
         bool rightIsNumber = !node->right->isOperator && !node->right->isVariable;
 
@@ -411,7 +411,7 @@ Node* Tree::simplifyToDigitsRecursive(Node* node) {
     return node;
 }
 
-//  ПРЕОБРАЗОВАНИЕ ДЛЯ CALCTREE25 
+//  РџР Р•РћР‘Р РђР—РћР’РђРќРР• Р”Р›РЇ CALCTREE25 
 bool Tree::hasVariable(Node* node) {
     if (!node) return false;
     if (node->isVariable) return true;
@@ -439,9 +439,9 @@ Node* Tree::simplifyWithoutVariableRecursive(Node* node) {
     return node;
 }
 
-//  вывод
+//  РІС‹РІРѕРґ
 void Tree::printTreeSideConsole() {
-    std::cout << "\nГрафическое представление дерева:\n";
+    std::cout << "\nР“СЂР°С„РёС‡РµСЃРєРѕРµ РїСЂРµРґСЃС‚Р°РІР»РµРЅРёРµ РґРµСЂРµРІР°:\n";
     printTreeSideRecursiveConsole(root, 0);
 }
 
@@ -462,7 +462,7 @@ void Tree::printTreeSideFile(const std::string& filename, int width) {
     std::ofstream file(filename, std::ios::app);
     if (!file.is_open()) return;
 
-    file << "\nГрафическое представление дерева:\n";
+    file << "\nР“СЂР°С„РёС‡РµСЃРєРѕРµ РїСЂРµРґСЃС‚Р°РІР»РµРЅРёРµ РґРµСЂРµРІР°:\n";
     printTreeSideRecursive(root, 0, file, width);
     file.close();
 }
@@ -480,7 +480,7 @@ void Tree::printTreeSideRecursive(Node* node, int level, std::ofstream& file, in
     printTreeSideRecursive(node->left, level + 1, file, width);
 }
 
-//  ПОЛУЧЕНИЕ ВЫРАЖЕНИЙ В РАЗНЫХ ФОРМАХ 
+//  РџРћР›РЈР§Р•РќРР• Р’Р«Р РђР–Р•РќРР™ Р’ Р РђР—РќР«РҐ Р¤РћР РњРђРҐ 
 std::string Tree::getPrefixForm() {
     std::string result;
     getPrefixRecursive(root, result);
@@ -519,11 +519,11 @@ void Tree::saveResult(const std::string& filename, int result) {
     std::ofstream file(filename);
     if (!file.is_open()) return;
 
-    file << "Результат вычисления выражения: " << result << std::endl;
+    file << "Р РµР·СѓР»СЊС‚Р°С‚ РІС‹С‡РёСЃР»РµРЅРёСЏ РІС‹СЂР°Р¶РµРЅРёСЏ: " << result << std::endl;
     file.close();
 }
 
-//  РЕАЛИЗАЦИЯ КЛАССА ПРОВЕРОК 
+//  Р Р•РђР›РР—РђР¦РРЇ РљР›РђРЎРЎРђ РџР РћР’Р•Р РћРљ 
 bool Check::isLeaf(Node* node) {
     return node && !node->left && !node->right;
 }
@@ -538,7 +538,7 @@ int Check::checkTheNumberInRange(const std::string& prompt, int min_value, int m
         cout << prompt;
         getline(cin, input);
         if (input.empty()) {
-            cout << "Ошибка: ввод не может быть пустым" << endl;
+            cout << "РћС€РёР±РєР°: РІРІРѕРґ РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј" << endl;
             continue;
         }
 
@@ -551,14 +551,14 @@ int Check::checkTheNumberInRange(const std::string& prompt, int min_value, int m
         }
 
         if (!is_valid) {
-            cout << "Ошибка: введите целое число" << endl;
+            cout << "РћС€РёР±РєР°: РІРІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ" << endl;
             continue;
         }
 
         value = stoi(input);
 
         if (value < min_value || value > max_value) {
-            cout << "Ошибка: число должно быть от " << min_value << " до " << max_value << endl;
+            cout << "РћС€РёР±РєР°: С‡РёСЃР»Рѕ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РѕС‚ " << min_value << " РґРѕ " << max_value << endl;
         }
         else {
             valid_input = true;
@@ -580,7 +580,7 @@ int Check::checkTheNumberSimple(const std::string& prompt) {
         getline(cin, input);
 
         if (input.empty()) {
-            cout << "Ошибка: ввод не может быть пустым" << endl;
+            cout << "РћС€РёР±РєР°: РІРІРѕРґ РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј" << endl;
             continue;
         }
 
@@ -593,7 +593,7 @@ int Check::checkTheNumberSimple(const std::string& prompt) {
         }
 
         if (!is_valid) {
-            cout << "Ошибка: введите целое число" << endl;
+            cout << "РћС€РёР±РєР°: РІРІРµРґРёС‚Рµ С†РµР»РѕРµ С‡РёСЃР»Рѕ" << endl;
             continue;
         }
 
@@ -608,7 +608,7 @@ int Check::checkTheNumberSimple(const std::string& prompt) {
 void Check::checkTreeEmpty(Node* root) {
     using namespace std;
     if (!root) {
-        cout << "Ошибка: дерево пустое" << endl;
+        cout << "РћС€РёР±РєР°: РґРµСЂРµРІРѕ РїСѓСЃС‚РѕРµ" << endl;
     }
 }
 
@@ -621,12 +621,12 @@ char Check::checkOperator(const std::string& prompt) {
         cout << prompt;
         getline(cin, input);
         if (input.empty()) {
-            cout << "Ошибка: ввод не может быть пустым" << endl;
+            cout << "РћС€РёР±РєР°: РІРІРѕРґ РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј" << endl;
             continue;
         }
         op = input[0];
         if (op != '+' && op != '-' && op != '*' && op != '/' && op != '%' && op != '^') {
-            cout << "Ошибка: введите операцию (+, -, *, /, %, ^)" << endl;
+            cout << "РћС€РёР±РєР°: РІРІРµРґРёС‚Рµ РѕРїРµСЂР°С†РёСЋ (+, -, *, /, %, ^)" << endl;
         }
         else {
             break;
